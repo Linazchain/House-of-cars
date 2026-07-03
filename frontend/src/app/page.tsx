@@ -38,6 +38,8 @@ export default function PublicHomepage() {
     endDate: "",
   });
 
+  const formatCurrency = (value: number) => `ZMW ${value.toFixed(0)}`;
+
   useEffect(() => {
     fetch("/api/locations")
       .then((res) => res.json())
@@ -121,7 +123,7 @@ export default function PublicHomepage() {
               </button>
               <span className="text-[10px] font-bold uppercase tracking-widest text-sky-400">{selectedVehicle.hubName}</span>
               <h3 className="text-xl font-bold tracking-tight mt-1">Secure Your Allocation</h3>
-              <p className="text-xs text-slate-400 mt-1">{selectedVehicle.make} {selectedVehicle.model} — ${selectedVehicle.pricePerDay}/day</p>
+              <p className="text-xs text-slate-400 mt-1">{selectedVehicle.make} {selectedVehicle.model} — {formatCurrency(selectedVehicle.pricePerDay)}/day</p>
             </div>
 
             {bookingSuccess ? (
@@ -171,7 +173,7 @@ export default function PublicHomepage() {
                 {bookingForm.startDate && bookingForm.endDate && (
                   <div className="bg-slate-50 border border-slate-100 rounded-xl p-4 flex justify-between items-center mt-2">
                     <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Estimated Statement Total:</span>
-                    <span className="text-base font-black text-slate-950">${calculateTotalCost()}</span>
+                    <span className="text-base font-black text-slate-950">{formatCurrency(calculateTotalCost())}</span>
                   </div>
                 )}
 
@@ -278,7 +280,7 @@ export default function PublicHomepage() {
                       </h3>
                     </div>
                     <div className="text-right">
-                      <p className="text-lg font-black text-slate-950">${vehicle.pricePerDay}</p>
+                      <p className="text-lg font-black text-slate-950">{formatCurrency(vehicle.pricePerDay)}</p>
                       <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wide">/ day</p>
                     </div>
                   </div>

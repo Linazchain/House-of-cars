@@ -54,6 +54,8 @@ export default function AdminDashboard() {
     locationId: "",
   });
 
+  const formatCurrency = (value: number) => `ZMW ${value.toFixed(0)}`;
+
   const fetchFleetData = () => {
     setLoadingFleet(true);
     fetch("/api/locations")
@@ -333,7 +335,11 @@ export default function AdminDashboard() {
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md px-8 py-4">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900 text-white">H</div>
+            <img
+              src="/logo.png"
+              alt="House of Cars logo"
+              className="h-12 w-12 rounded-2xl border border-slate-200 object-contain bg-white"
+            />
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.32em] text-slate-500">Admin Dashboard</p>
               <h1 className="text-xl font-black text-slate-900">House of Cars Command Center</h1>
@@ -404,7 +410,7 @@ export default function AdminDashboard() {
                                   <p className="text-xs uppercase tracking-[0.18em] text-slate-500 mt-1">{vehicle.registration} • {vehicle.year}</p>
                                 </div>
                                 <div className="flex flex-col items-end gap-2">
-                                  <span className="text-sm font-black text-slate-900">${vehicle.pricePerDay.toFixed(0)}<span className="text-[10px] font-medium text-slate-500">/day</span></span>
+                                  <span className="text-sm font-black text-slate-900">{formatCurrency(vehicle.pricePerDay)}<span className="text-[10px] font-medium text-slate-500">/day</span></span>
                                   <button
                                     onClick={() => toggleVehicleStatus(vehicle.id, vehicle.status)}
                                     disabled={updatingId === vehicle.id}
@@ -484,7 +490,7 @@ export default function AdminDashboard() {
                         <td className="px-4 py-4 text-slate-600 text-xs">
                           {new Date(booking.startDate).toLocaleDateString()} – {new Date(booking.endDate).toLocaleDateString()}
                         </td>
-                        <td className="px-4 py-4 font-black text-slate-900">${booking.totalPrice.toFixed(0)}</td>
+                        <td className="px-4 py-4 font-black text-slate-900">{formatCurrency(booking.totalPrice)}</td>
                         <td className="px-4 py-4">
                           <span className={`inline-flex rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] ${booking.status === "PENDING" ? "border-amber-200 bg-amber-50 text-amber-700" : booking.status === "CONFIRMED" ? "border-emerald-200 bg-emerald-50 text-emerald-700" : booking.status === "CANCELLED" ? "border-red-200 bg-red-50 text-red-700" : "border-slate-200 bg-slate-50 text-slate-600"}`}>
                             {booking.status}

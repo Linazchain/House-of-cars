@@ -15,12 +15,13 @@ const vehicles_module_1 = require("./vehicles/vehicles.module");
 const locations_module_1 = require("./locations/locations.module");
 const bookings_module_1 = require("./bookings/bookings.module");
 const uploads_module_1 = require("./uploads/uploads.module");
+const stations_module_1 = require("./stations/stations.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
 exports.AppModule = AppModule = __decorate([
     (0, common_1.Module)({
-        imports: [prisma_module_1.PrismaModule, vehicles_module_1.VehiclesModule, locations_module_1.LocationsModule, bookings_module_1.BookingsModule, uploads_module_1.UploadsModule],
+        imports: [prisma_module_1.PrismaModule, vehicles_module_1.VehiclesModule, locations_module_1.LocationsModule, bookings_module_1.BookingsModule, uploads_module_1.UploadsModule, stations_module_1.StationsModule],
         controllers: [app_controller_1.AppController],
         providers: [app_service_1.AppService],
     })

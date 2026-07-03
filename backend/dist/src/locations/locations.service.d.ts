@@ -26,6 +26,7 @@ export declare class LocationsService {
             mileage: number;
             pricePerDay: number;
             locationId: string;
+            stationId: string | null;
         }[];
     } & {
         id: string;
@@ -51,6 +52,7 @@ export declare class LocationsService {
             mileage: number;
             pricePerDay: number;
             locationId: string;
+            stationId: string | null;
         }[];
     } & {
         id: string;

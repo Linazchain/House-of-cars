@@ -15,6 +15,7 @@ export declare class VehiclesController {
         mileage: number;
         pricePerDay: number;
         locationId: string;
+        stationId: string | null;
     }>;
     findAll(): Promise<({
         location: {
@@ -40,6 +41,7 @@ export declare class VehiclesController {
         mileage: number;
         pricePerDay: number;
         locationId: string;
+        stationId: string | null;
     })[]>;
     findOne(id: string): Promise<{
         location: {
@@ -65,6 +67,7 @@ export declare class VehiclesController {
         mileage: number;
         pricePerDay: number;
         locationId: string;
+        stationId: string | null;
     }>;
     update(id: string, updateVehicleDto: any): Promise<{
         id: string;
@@ -79,6 +82,7 @@ export declare class VehiclesController {
         mileage: number;
         pricePerDay: number;
         locationId: string;
+        stationId: string | null;
     }>;
     remove(id: string): Promise<{
         id: string;
@@ -93,5 +97,6 @@ export declare class VehiclesController {
         mileage: number;
         pricePerDay: number;
         locationId: string;
+        stationId: string | null;
     }>;
 }
