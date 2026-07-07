@@ -1,0 +1,20 @@
+# Coding Agent default configuration.
+# Project-local overrides live in <your-project>/.agent/config.yaml
+
+ollama_host: "http://localhost:11434"
+model: "qwen2.5-coder:7b"   # good free local model for coding; try "qwen2.5-coder:14b" if you have the RAM
+temperature: 0.2
+auto_approve: false          # set true to skip Y/n prompts (dangerous!)
+max_fix_iterations: 3        # how many times to let the agent try to fix failing tests
+max_plan_iterations: 4       # how many planner round-trips (for read_file follow-ups) per goal
+
+# --- Cloud planning model (optional) ---
+# Set provider to "deepseek", "gemini", or "groq" to use a cloud API for planning
+# instead of local Ollama. Leave as "ollama" to keep everything fully local/free.
+# Semantic search embeddings always stay on local Ollama regardless of this setting.
+# API keys are read from environment variables, never stored here:
+#   DeepSeek -> DEEPSEEK_API_KEY   (get one: https://platform.deepseek.com)
+#   Gemini   -> GEMINI_API_KEY     (get one: https://aistudio.google.com/apikey)
+#   Groq     -> GROQ_API_KEY       (get one: https://console.groq.com/keys)
+provider: "ollama"
+cloud_model: null             # override the provider's default model, e.g. "deepseek-reasoner"
